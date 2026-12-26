@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://bvjbgew3n3riv"]
 
+[ext_resource type="Script" uid="uid://b3tq84w3xwhca" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="Script" uid="uid://btu873e2niy03" path="res://src/player/camera.gd" id="2_rxibo"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dd52n"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uy7vk"]
@@ -7,6 +10,7 @@ radius = 13.0
 height = 38.0
 
 [node name="Player" type="CharacterBody2D" unique_id=579627399]
+script = ExtResource("1_4anbu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2042005929]
 position = Vector2(-4.7683716e-07, -9.536743e-07)
@@ -17,3 +21,4 @@ texture = SubResource("PlaceholderTexture2D_dd52n")
 shape = SubResource("CapsuleShape2D_uy7vk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1620781037]
+script = ExtResource("2_rxibo")
