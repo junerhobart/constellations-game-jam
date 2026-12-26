@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bvjbgew3n3riv"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dd52n"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uy7vk"]
+radius = 13.0
+height = 38.0
+
+[node name="Player" type="CharacterBody2D" unique_id=579627399]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2042005929]
+position = Vector2(-4.7683716e-07, -9.536743e-07)
+scale = Vector2(26, 37.999996)
+texture = SubResource("PlaceholderTexture2D_dd52n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1255122205]
+shape = SubResource("CapsuleShape2D_uy7vk")
