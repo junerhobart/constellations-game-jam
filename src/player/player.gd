@@ -23,3 +23,8 @@ func _process(_delta: float) -> void:
 		rect.position.y + player_margins.y,
 		rect.end.y - player_margins.y
 	)
+
+	if get_local_mouse_position().normalized().x < 0:
+		$Sprite2D.flip_h = true
+	else:
+		$Sprite2D.flip_h = false
