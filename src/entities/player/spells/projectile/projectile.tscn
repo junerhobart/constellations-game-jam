@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7byn1yqqphhv"]
 
-[ext_resource type="Script" uid="uid://hjsgifbm4nxq" path="res://src/player/spells/projectile/projectile.gd" id="1_lq7l3"]
+[ext_resource type="Script" uid="uid://hjsgifbm4nxq" path="res://src/entities/player/spells/projectile/projectile.gd" id="1_lq7l3"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dwlil"]
 

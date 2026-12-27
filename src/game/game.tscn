@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://2lrx1vwqy20c"]
 
-[ext_resource type="PackedScene" uid="uid://bvjbgew3n3riv" path="res://src/player/player.tscn" id="1_qnjlk"]
+[ext_resource type="PackedScene" uid="uid://bvjbgew3n3riv" path="res://src/entities/player/player.tscn" id="1_qnjlk"]
+[ext_resource type="Script" uid="uid://bwu4t2ta3d72y" path="res://src/entities/enemys/enemy.gd" id="2_s6lek"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jiejy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kgj8g"]
 
 [node name="Node2D" type="Node2D" unique_id=368516407]
 
 [node name="Player" parent="." unique_id=579627399 instance=ExtResource("1_qnjlk")]
 scale = Vector2(2, 2)
+health = 12
+knockback_resistance = 0.5
 
 [node name="Bounds" type="ReferenceRect" parent="." unique_id=1969072751]
 offset_left = -573.0
@@ -16,3 +23,17 @@ scale = Vector2(0.5, 0.5)
 border_color = Color(1, 1, 1, 1)
 border_width = 5.0
 editor_only = false
+
+[node name="DebugEnemy" type="CharacterBody2D" parent="." unique_id=126628000]
+position = Vector2(-252, -162)
+scale = Vector2(1.8799989, 1.8799989)
+script = ExtResource("2_s6lek")
+health = 5
+knockback_resistance = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="DebugEnemy" unique_id=1507866618]
+scale = Vector2(19.28001, 19.280003)
+texture = SubResource("PlaceholderTexture2D_jiejy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DebugEnemy" unique_id=184206674]
+shape = SubResource("RectangleShape2D_kgj8g")

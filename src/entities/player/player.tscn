@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bvjbgew3n3riv"]
 
-[ext_resource type="Script" uid="uid://b3tq84w3xwhca" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="Script" uid="uid://b3tq84w3xwhca" path="res://src/entities/player/player.gd" id="1_4anbu"]
 [ext_resource type="Texture2D" uid="uid://buglcn8oticev" path="res://src/assets/player.png" id="2_5f2sf"]
-[ext_resource type="Script" uid="uid://btu873e2niy03" path="res://src/player/camera.gd" id="2_rxibo"]
+[ext_resource type="Script" uid="uid://btu873e2niy03" path="res://src/entities/player/camera.gd" id="2_rxibo"]
 [ext_resource type="Texture2D" uid="uid://b0p0wyt7j1ngu" path="res://src/assets/wand.png" id="4_5f2sf"]
-[ext_resource type="Script" uid="uid://c1w1b0yro68ty" path="res://src/player/wand.gd" id="4_244u8"]
+[ext_resource type="Script" uid="uid://c1w1b0yro68ty" path="res://src/entities/player/wand.gd" id="4_244u8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uy7vk"]
 radius = 8.0
