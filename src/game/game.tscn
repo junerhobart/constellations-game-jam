@@ -5,6 +5,7 @@
 [node name="Node2D" type="Node2D" unique_id=368516407]
 
 [node name="Player" parent="." unique_id=579627399 instance=ExtResource("1_qnjlk")]
+scale = Vector2(2, 2)
 
 [node name="Bounds" type="ReferenceRect" parent="." unique_id=1969072751]
 offset_left = -573.0

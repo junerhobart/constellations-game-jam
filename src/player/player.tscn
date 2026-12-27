@@ -1,32 +1,33 @@
 [gd_scene format=3 uid="uid://bvjbgew3n3riv"]
 
 [ext_resource type="Script" uid="uid://b3tq84w3xwhca" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="Texture2D" uid="uid://buglcn8oticev" path="res://src/assets/player.png" id="2_5f2sf"]
 [ext_resource type="Script" uid="uid://btu873e2niy03" path="res://src/player/camera.gd" id="2_rxibo"]
-[ext_resource type="Texture2D" uid="uid://cem77hocx281k" path="res://icon.svg" id="3_mf2ua"]
+[ext_resource type="Texture2D" uid="uid://b0p0wyt7j1ngu" path="res://src/assets/wand.png" id="4_5f2sf"]
 [ext_resource type="Script" uid="uid://c1w1b0yro68ty" path="res://src/player/wand.gd" id="4_244u8"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dd52n"]
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uy7vk"]
-radius = 13.0
-height = 38.0
+radius = 8.0
+height = 46.0
 
 [node name="Player" type="CharacterBody2D" unique_id=579627399]
 script = ExtResource("1_4anbu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2042005929]
-position = Vector2(-4.7683716e-07, -9.536743e-07)
-scale = Vector2(26, 37.999996)
-texture = SubResource("PlaceholderTexture2D_dd52n")
+position = Vector2(2, -3)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_5f2sf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1255122205]
+position = Vector2(1, 0)
 shape = SubResource("CapsuleShape2D_uy7vk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1620781037]
 script = ExtResource("2_rxibo")
 
 [node name="Wand" type="Sprite2D" parent="." unique_id=1165303394]
-position = Vector2(0.5000007, -32)
-scale = Vector2(0.03906249, 0.17187499)
-texture = ExtResource("3_mf2ua")
+position = Vector2(17, -2)
+rotation = -0.02094395
+scale = Vector2(0.6660156, 2.3247037)
+texture = ExtResource("4_5f2sf")
 script = ExtResource("4_244u8")
