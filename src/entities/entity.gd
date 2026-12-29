@@ -37,11 +37,3 @@ func take_damage(num: int, knockback_direction: Vector2, knockback_strength: flo
 	var distance := knockback_strength * knockback_resistance
 	_knockback_velocity = knockback_direction.normalized() * (2.0 * distance / KNOCKBACK_DURATION)
 	_knockback_deceleration = _knockback_velocity.length() / KNOCKBACK_DURATION
-
-	$Sprite2D.scale.x *= 0.8
-	$Sprite2D.modulate = Color.RED
-
-	await get_tree().create_timer(0.2).timeout
-
-	$Sprite2D.modulate = Color.WHITE
-	$Sprite2D.scale.x = old_scale
