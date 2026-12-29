@@ -35,6 +35,14 @@ func _physics_process(delta: float) -> void:
 			player.take_damage(damage, global_position.direction_to(player.global_position), 100)
 			break
 
+@export_group("idle")
+
+@export var idle_max_squish: float = 1.0
+@export var idle_min_squish: float = 0.94
+@export var idle_squish_time: float = 0.5
+
+@export var idle_rotation_amount: float = 3.0
+@export var idle_rotation_time: float = 1.8
 
 func idle() -> void:
 	if tween:
@@ -44,12 +52,21 @@ func idle() -> void:
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property($Sprite2D, "scale:y", base_scale.y * 0.9, 1.0)
-	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation + deg_to_rad(2), 2.0)
+	tween.tween_property($Sprite2D, "scale:y", base_scale.y * idle_min_squish, idle_squish_time)
+	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation + deg_to_rad(idle_rotation_amount), idle_rotation_time)
 
-	tween.tween_property($Sprite2D, "scale:y", base_scale.y, 1.0)
-	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation - deg_to_rad(2), 2.0)
+	tween.tween_property($Sprite2D, "scale:y", base_scale.y, idle_squish_time)
+	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation - deg_to_rad(idle_rotation_amount), idle_rotation_time)
 
+@export_group("walk")
+
+@export var walk_max_squish: float = 1.0
+@export var walk_min_squish: float = 0.84
+
+@export var walk_squish_time: float = 0.14
+
+@export var walk_rotation_amount: float = 10.0
+@export var walk_rotation_time: float = 0.24
 
 func walk() -> void:
 	if tween:
@@ -59,8 +76,8 @@ func walk() -> void:
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property($Sprite2D, "scale:y", base_scale.y * 0.9, 0.2)
-	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation + deg_to_rad(8), 0.2)
+	tween.tween_property($Sprite2D, "scale:y", base_scale.y * randf_range(walk_min_squish, walk_max_squish), walk_squish_time)
+	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation + deg_to_rad(walk_rotation_amount), walk_rotation_time)
 
-	tween.tween_property($Sprite2D, "scale:y", base_scale.y, 0.2)
-	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation - deg_to_rad(8), 0.2)
+	tween.tween_property($Sprite2D, "scale:y", base_scale.y, walk_squish_time)
+	tween.parallel().tween_property($Sprite2D, "rotation", base_rotation - deg_to_rad(walk_rotation_amount), walk_rotation_time)

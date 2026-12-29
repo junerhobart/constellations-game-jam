@@ -22,6 +22,7 @@ func _physics_process(delta: float) -> void:
 	if global_position.distance_to(spawn_position) > 1000:
 		queue_free()
 
+
 func _on_body_entered(body: Node2D) -> void:
 	if body == shooter:
 		return
